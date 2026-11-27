@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9ff;
+}
+
+.welcome {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.signin {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.signin:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.login {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login:hover {
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navlinks button {
+    font-family: inherit;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background-color: #171b3e;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+}
+
+.navlinks {
+    display: flex;
+    gap: 30px;
+}
+
+.navlinks a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navlinks a:hover {
+    color: #a99bff;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 420px;
+    padding: 50px 60px;
+    background: linear-gradient(120deg, #e8e7ff, #f8f9ff);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    color: #171b3e;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-content h2 {
+    color: #6c55d9;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.shop-btn {
+    background-color: #6c55d9;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background-color: #171b3e;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    font-size: 150px;
+}
+
+/* Categories */
+.categories {
+    padding: 55px 30px;
+    text-align: center;
+}
+
+.categories h1,
+.products h1 {
+    color: #171b3e;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.category-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.category {
+    width: 200px;
+    padding: 30px 15px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    font-size: 45px;
+    transition: 0.3s;
+}
+
+.category h3 {
+    color: #171b3e;
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+.category:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(108, 85, 217, 0.2);
+}
+
+.products {
+    padding: 55px 30px;
+    text-align: center;
+    background-color: #eeeeff;
+}
+
+.product-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.product-card {
+    width: 280px;
+    padding: 30px 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.product-card h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    color: #6c55d9;
+    margin-bottom: 12px;
+}
+
+.product-card p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+.footer {
+    background-color: #171b3e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer h2 {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .navlinks {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-image {
+        font-size: 100px;
+    }
+}

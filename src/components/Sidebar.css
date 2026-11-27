@@ -1,0 +1,45 @@
+
+.shop-sidebar {
+    width: 230px;
+    min-height: calc(100vh - 70px);
+    background: #172554;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.shop-sidebar h3 {
+    color: white;
+}
+
+.shop-sidebar a {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.shop-sidebar a:hover {
+    background: #334155;
+    color: white;
+}
+
+@media(max-width: 650px) {
+    .shop-sidebar {
+        width: 100%;
+        min-height: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .shop-sidebar h3 {
+        display: none;
+    }
+
+    .shop-sidebar a {
+        white-space: nowrap;
+    }
+}
