@@ -1,16 +1,17 @@
-
 .shop-navbar {
+    height: 76px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 30px;
+    padding: 0 30px;
     background: white;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .shop-logo {
+    margin: 0;
     color: #2563eb;
-    font-size: 25px;
+    font-size: 22px;
 }
 
 .shop-navlinks {
@@ -21,16 +22,23 @@
 
 .shop-navlinks a {
     text-decoration: none;
-    color: #334155;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.shop-navlinks a:hover {
+    color: #2563eb;
 }
 
 .shop-navlinks button {
     background: #2563eb;
     color: white;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     padding: 10px 16px;
     cursor: pointer;
+    font-weight: 700;
 }
 
 .shop-navlinks button:hover {
@@ -39,13 +47,17 @@
 
 @media(max-width: 650px) {
     .shop-navbar {
+        height: auto;
+        min-height: 76px;
         flex-wrap: wrap;
         gap: 12px;
         padding: 15px;
     }
-
     .shop-navlinks {
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px;
+    }
+    .shop-navlinks a {
+        display: none;
     }
 }

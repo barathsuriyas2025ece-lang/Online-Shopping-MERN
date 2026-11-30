@@ -1,24 +1,29 @@
 
-import React from 'react';
 import './Welcome.css';
 import { useNavigate } from 'react-router-dom';
 
 
 const Welcome = () => {
 
+    
     const navigation = useNavigate();
+    const shop = (category = '') => {
+        navigation(category ? `/shop?category=${category}` : '/shop');
+    };
 
     return (
         <div className="welcome">
 
             <nav className="navbar">
-                <h2 className="logo"></h2>
+                <button className="logo" type="button" onClick={() => navigation('/welcome')}>
+                    <span>O</span> Online Shopping
+                </button>
 
                 <div className="navlinks">
-                    <a href="/">Home</a>
+                    <a href="/welcome">Home</a>
                     <a href="#categories">Categories</a>
                     <a href="#products">Products</a>
-                    <button className = 'signin' onClick={()=>navigation('/signin')}>Sign In</button>
+                    <button className = 'signin' onClick={()=>navigation('/')}>Sign In</button>
                     <button className='login' onClick={()=>navigation('/login')}>Login</button>
                 </div>
             </nav>
@@ -34,7 +39,7 @@ const Welcome = () => {
                         experience at affordable prices.
                     </p>
 
-                    <button className="shop-btn">
+                    <button className="shop-btn" onClick={() => shop()}>
                         Shop Now →
                     </button>
                 </div>
@@ -48,25 +53,25 @@ const Welcome = () => {
                 <h1>Explore Categories</h1>
 
                 <div className="category-container">
-                    <div className="category">
+                    <button className="category" onClick={() => shop('Fashion')} type="button">
                         👕
                         <h3>Fashion</h3>
-                    </div>
+                    </button>
 
-                    <div className="category">
+                    <button className="category" onClick={() => shop('Electronics')} type="button">
                         📱
                         <h3>Electronics</h3>
-                    </div>
+                    </button>
 
-                    <div className="category">
+                    <button className="category" onClick={() => shop('Accessories')} type="button">
                         ⌚
                         <h3>Accessories</h3>
-                    </div>
+                    </button>
 
-                    <div className="category">
+                    <button className="category" onClick={() => shop('Footwear')} type="button">
                         👟
                         <h3>Footwear</h3>
-                    </div>
+                    </button>
                 </div>
             </section>
 

@@ -1,8 +1,9 @@
 
-import React from 'react';
+import { useState } from 'react';
 import './ProductCard.css';
 
-const ProductCard = ({ image, name, price, rating }) => {
+const ProductCard = ({ image, name, price, rating, onAddToCart }) => {
+    const [added, setAdded] = useState(false);
 
     return (
 
@@ -18,8 +19,11 @@ const ProductCard = ({ image, name, price, rating }) => {
 
             <h2>₹{price}</h2>
 
-            <button className="add-cart">
-                Add to Cart
+            <button className="add-cart" onClick={() => {
+                onAddToCart();
+                setAdded(true);
+            }}>
+                {added ? 'Added ✓' : 'Add to Cart'}
             </button>
 
         </div>

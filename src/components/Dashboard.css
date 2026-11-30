@@ -11,6 +11,7 @@ body {
 
 .shop-layout {
     display: flex;
+    background: #f8fafc;
 }
 
 .shop-main {
@@ -20,8 +21,9 @@ body {
 }
 
 .shop-main h1 {
-    color: #172554;
-    margin-top: 25px;
+    color: #0f172a;
+    margin: 22px 0 8px;
+    font-size: 34px;
 }
 
 .shop-main p {
@@ -36,11 +38,12 @@ body {
 }
 
 .system-banner {
-    background: #dbeafe;
+    background: #eff6ff;
     color: #1d4ed8;
-    padding: 16px;
+    border: 1px solid #dbeafe;
+    padding: 14px 18px;
     border-radius: 10px;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .system-banner p {

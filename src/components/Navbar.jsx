@@ -1,9 +1,8 @@
 
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ cartCount = 0 }) => {
 
     const navigate = useNavigate();
 
@@ -16,11 +15,11 @@ const Navbar = () => {
 
             <div className="shop-navlinks">
 
-                <a href="/">Home</a>
-                <a href="#categories">Categories</a>
-                <a href="#products">Products</a>
+                <a href="/welcome">Home</a>
+                <a href="/shop">Categories</a>
+                <a href="/shop#products">Products</a>
 
-                <button onClick={() => navigate('/signin')}>
+                    <button onClick={() => navigate('/')}>
                     Sign In
                 </button>
 
@@ -29,7 +28,7 @@ const Navbar = () => {
                 </button>
 
                 <button onClick={() => navigate('/cart')}>
-                    🛒 Cart
+                    🛒 Cart ({cartCount})
                 </button>
 
             </div>

@@ -1,28 +1,39 @@
-
 .shop-sidebar {
     width: 230px;
-    min-height: calc(100vh - 70px);
-    background: #172554;
+    min-height: calc(100vh - 76px);
+    background: #0f172a;
     padding: 25px 18px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 7px;
     flex-shrink: 0;
 }
 
 .shop-sidebar h3 {
-    color: white;
+    margin: 0 0 8px;
+    padding: 8px 12px;
+    color: #94a3b8;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-.shop-sidebar a {
+.shop-sidebar button {
     color: #cbd5e1;
-    text-decoration: none;
     padding: 12px;
-    border-radius: 7px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.shop-sidebar a:hover {
-    background: #334155;
+.shop-sidebar button:hover,
+.shop-sidebar button.active {
+    background: #2563eb;
     color: white;
 }
 
@@ -32,14 +43,13 @@
         min-height: auto;
         flex-direction: row;
         overflow-x: auto;
-        gap: 5px;
+        padding: 10px;
+        gap: 6px;
     }
-
     .shop-sidebar h3 {
         display: none;
     }
-
-    .shop-sidebar a {
+    .shop-sidebar button {
         white-space: nowrap;
     }
 }

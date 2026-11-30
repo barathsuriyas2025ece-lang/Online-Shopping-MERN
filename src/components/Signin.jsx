@@ -1,25 +1,25 @@
-import React from 'react'
 import { useState } from 'react'
 import './Signin.css'
+import { useNavigate } from 'react-router-dom'
 
 const Signin = () => {
 
 const [email,setEmail] = useState("")
 const [pass,setPass] = useState("")
-const [message,setMessage] = useState("")
+const navigate = useNavigate()
 
 const check = ()=>
 {
 
     if(email == "abdul@gmail.com" && pass == "12345")
     {
-        setMessage("Logined Successfully!!")
-    }
+        alert("Login Successfully");
+        navigate('/welcome');
 
+    }
     else
     {
-
-        setMessage("Logined Failed Incorrect Email or Password")
+        alert("Logined Failed Incorrect Email or Password");
 
     }
 
@@ -27,22 +27,29 @@ const check = ()=>
 
 
   return (
-    <div>
-        <h1 className='h1'>Welcome to the Signin Page</h1>
-        <ul className='ul'>
-            <form>
-                <label className='lable'>Enter your Email ID : </label>
-                <input type="email"  onChange={(e)=>setEmail(e.target.value)}/>
-
-                <label className='lable'>Enter Password : </label>
-                <input type="password" onChange={(e)=>setPass(e.target.value)} />
+    <main className="auth-page">
+        <section className="auth-card">
+            <button className="auth-brand" type="button" onClick={() => navigate('/welcome')}>
+                <span>O</span> Online Shopping
+            </button>
+            <div className="auth-heading">
+                <p>Welcome back</p>
+                <h1>Sign in to your account</h1>
+            </div>
+            <form className="auth-form" onSubmit={(event) => { event.preventDefault(); check(); }}>
+                <label>
+                    Email address
+                    <input type="email" value={email} placeholder="you@example.com" onChange={(e)=>setEmail(e.target.value)} />
+                </label>
+                <label>
+                    Password
+                    <input type="password" value={pass} placeholder="Enter your password" onChange={(e)=>setPass(e.target.value)} />
+                </label>
+                <button className='but' type="submit">Sign in</button>
             </form>
-
-            <button className='but' onClick={check}>Sumbit</button>
-            <h2 className='h2'>{message}</h2>
-
-        </ul>
-    </div>
+            <p className="auth-switch">New here? <button type="button" onClick={() => navigate('/login')}>Create an account</button></p>
+        </section>
+    </main>
   )
 }
 
