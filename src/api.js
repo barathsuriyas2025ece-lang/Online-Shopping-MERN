@@ -1,4 +1,8 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+const configuredApiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3001/api')
+    .replace(/\/+$/, '');
+const API_URL = /\/api$/i.test(configuredApiUrl)
+    ? configuredApiUrl
+    : `${configuredApiUrl}/api`;
 
 export const apiRequest = async (path, options = {}) => {
     const token = localStorage.getItem('auth-token');

@@ -40,3 +40,14 @@ docker compose up --build
 ```
 
 The storefront is served at `http://localhost`.
+
+## Deploy to Render and MongoDB Atlas
+
+The root `render.yaml` defines a Render Blueprint with a static storefront and an Express API. The API URL and allowed frontend origin are linked to the public Render URLs automatically.
+
+1. Create a MongoDB Atlas cluster and database user. In Atlas **Network Access**, allow the outbound IP ranges shown for your Render service. Avoid leaving the database open to `0.0.0.0/0` for production.
+2. Push this repository branch to GitHub and create a Blueprint in the Render Dashboard from that repository and branch.
+3. During the initial Blueprint setup, provide `MONGO_URL` using the Atlas connection string (including the `online_shopping` database), `ADMIN_EMAIL`, and a unique `ADMIN_PASSWORD` of at least 12 characters. Render generates `JWT_SECRET`; do not commit or share any of these values.
+4. Deploy the Blueprint. Its first successful API deployment runs the admin bootstrap hook. The storefront URL shown in Render is the public site URL.
+
+Both services use Render's free plan in this template. The API may spin down when idle, so the first request after inactivity can take longer. Choose an always-on plan for production traffic that requires consistent response times.
