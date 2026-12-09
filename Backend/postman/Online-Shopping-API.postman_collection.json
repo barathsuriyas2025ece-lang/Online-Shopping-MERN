@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "80e425f3-e446-4f4a-9b14-68d9f67016cc",
+    "name": "Online Shopping API",
+    "description": "Smoke tests for the MongoDB-backed product and order API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "apiUrl",
+      "value": "http://localhost:3001/api"
+    },
+    {
+      "key": "productId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3001/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('MongoDB is connected', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().database).to.eql('connected');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{apiUrl}}/products"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Products are returned', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const products = pm.response.json();",
+              "    pm.expect(products).to.be.an('array').that.is.not.empty;",
+              "    pm.collectionVariables.set('productId', products[0].id);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer\": {\n    \"name\": \"Test Customer\",\n    \"email\": \"customer@example.com\",\n    \"phone\": \"+91 98765 43210\"\n  },\n  \"address\": {\n    \"street\": \"10 Main Street\",\n    \"city\": \"Chennai\",\n    \"pincode\": \"600001\"\n  },\n  \"paymentMethod\": \"cod\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 1\n    }\n  ]\n}"
+        },
+        "url": "{{apiUrl}}/orders"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Order is saved and priced', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const order = pm.response.json();",
+              "    pm.expect(order.id).to.be.a('string');",
+              "    pm.expect(order.total).to.eql(order.subtotal + order.delivery);",
+              "    pm.expect(order.items).to.have.lengthOf(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

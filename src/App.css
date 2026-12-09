@@ -1,9 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
 
 :root {
-  font-family: 'DM Sans', Arial, sans-serif;
-  color: #1e293b;
-  background: #f8fafc;
+  font-family: 'DM Sans', system-ui, -apple-system, BlinkewSystemFont, 'Segoe UI', sans-serif;
+  color: #172033;
+  background: #f6f8fc;
+  --ink: #172033;
+  --muted: #68758a;
+  --brand: #5b5ce2;
+  --brand-dark: #4847c8;
+  --brand-soft: #eef0ff;
+  --surface: #ffffff;
+  --line: #e7eaf1;
+  --shadow-sm: 0 6px 18px rgba(31, 38, 64, 0.06);
+  --shadow-lg: 0 24px 60px rgba(31, 38, 64, 0.12);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -22,15 +31,44 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f8fafc;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(91, 92, 226, 0.06), transparent 22rem),
+    #f6f8fc;
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font-family: inherit;
 }
 
 button,
-a {
+a,
+input,
+select,
+textarea {
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  transition: 180ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(91, 92, 226, 0.22);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Manrope', 'DM Sans', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
 }

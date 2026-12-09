@@ -1,0 +1,250 @@
+.admin-analytics {
+    display: grid;
+    gap: 20px;
+}
+
+.analytics-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.analytics-stat {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-height: 142px;
+    border: 1px solid #e6eaf1;
+    border-radius: 16px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(31, 38, 64, 0.04);
+}
+
+.analytics-stat > span {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.analytics-stat > strong {
+    color: #172033;
+    font-size: clamp(23px, 3vw, 30px);
+    letter-spacing: -0.04em;
+}
+
+.analytics-stat > small {
+    color: #8490a2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.analytics-stat-primary {
+    border-color: #dedfff;
+    background: linear-gradient(145deg, #fff, #f1f1ff);
+}
+
+.analytics-stat-primary > strong {
+    color: #4f46e5;
+}
+
+.analytics-panel {
+    min-width: 0;
+    border: 1px solid #e6eaf1;
+    border-radius: 16px;
+    background: white;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(31, 38, 64, 0.04);
+}
+
+.analytics-panel-heading h2,
+.analytics-panel-heading p {
+    margin: 0;
+}
+
+.analytics-panel-heading h2 {
+    color: #172033;
+    font-size: 19px;
+}
+
+.analytics-panel-heading p {
+    margin-top: 5px;
+    color: #8490a2;
+    font-size: 13px;
+}
+
+.analytics-month-chart {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    height: 245px;
+    margin-top: 20px;
+    border-bottom: 1px solid #e8ebf1;
+}
+
+.analytics-month-column {
+    display: grid;
+    grid-template-rows: 28px minmax(0, 1fr) 30px;
+    justify-items: center;
+    min-width: 0;
+}
+
+.analytics-month-value {
+    color: #68758a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.analytics-month-track {
+    display: flex;
+    width: min(42px, 70%);
+    height: 100%;
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    background: #f3f4f8;
+}
+
+.analytics-month-bar {
+    width: 100%;
+    min-height: 0;
+    border-radius: 7px 7px 0 0;
+    background: linear-gradient(180deg, #7778f5, #5555db);
+    transition: height 220ms ease;
+}
+
+.analytics-month-label {
+    align-self: end;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.analytics-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.analytics-ranking-list {
+    display: grid;
+    gap: 19px;
+    margin-top: 22px;
+}
+
+.analytics-ranking-row {
+    display: grid;
+    gap: 8px;
+}
+
+.analytics-ranking-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.analytics-ranking-heading > strong {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 9px;
+    overflow: hidden;
+    color: #334155;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.analytics-ranking-heading > span {
+    flex-shrink: 0;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.analytics-progress-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #eef0f5;
+}
+
+.analytics-progress-bar {
+    height: 100%;
+    min-width: 3px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #7778f5, #5555db);
+}
+
+.analytics-product-bar {
+    background: linear-gradient(90deg, #22c5a5, #0d9b83);
+}
+
+.analytics-ranking-row > small {
+    color: #8490a2;
+    font-size: 11px;
+}
+
+.analytics-rank {
+    display: inline-grid;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    place-items: center;
+    border-radius: 7px;
+    background: #f1f2ff;
+    color: #5555db;
+    font-size: 11px;
+}
+
+.analytics-empty {
+    margin: 22px 0 0;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+    text-align: center;
+}
+
+.analytics-footnote {
+    margin: 0;
+    color: #8490a2;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+    .analytics-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-breakdown-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 540px) {
+    .analytics-summary-grid {
+        gap: 10px;
+    }
+
+    .analytics-stat {
+        min-height: 128px;
+        padding: 14px;
+    }
+
+    .analytics-month-chart {
+        gap: 6px;
+    }
+
+    .analytics-month-value {
+        font-size: 9px;
+    }
+
+    .analytics-panel {
+        padding: 17px;
+    }
+}

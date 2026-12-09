@@ -1,12 +1,15 @@
 
 import './Welcome.css';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/authContext';
+import RotatingPageBanner from './RotatingPageBanner';
 
 
 const Welcome = () => {
 
     
     const navigation = useNavigate();
+    const { isAuthenticated } = useAuth();
     const shop = (category = '') => {
         navigation(category ? `/shop?category=${category}` : '/shop');
     };
@@ -23,13 +26,25 @@ const Welcome = () => {
                     <a href="/welcome">Home</a>
                     <a href="#categories">Categories</a>
                     <a href="#products">Products</a>
-                    <button className = 'signin' onClick={()=>navigation('/')}>Sign In</button>
-                    <button className='login' onClick={()=>navigation('/login')}>Login</button>
+                    {!isAuthenticated ? (
+                        <>
+                            <button className="signin" onClick={() => navigation('/')}>Sign In</button>
+                            <button className="login" onClick={() => navigation('/login')}>Login</button>
+                        </>
+                    ) : (
+                        <>
+                            <button className="signin" onClick={() => navigation('/orders')}>My Orders</button>
+                            <button className="login" onClick={() => navigation('/account')}>Account</button>
+                        </>
+                    )}
                 </div>
             </nav>
 
+            <RotatingPageBanner page="welcome" />
+
             <section className="hero">
                 <div className="hero-content">
+                    <p className="hero-eyebrow">Curated essentials · Trusted quality</p>
                     <h1>Welcome to Online Shopping!</h1>
                     <h2>Your Shopping, Your Style.</h2>
 

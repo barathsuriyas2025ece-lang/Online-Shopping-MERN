@@ -1,0 +1,133 @@
+.page-promo-banner {
+    position: relative;
+    display: flex;
+    min-height: 104px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    margin: 18px 30px;
+    border: 1px solid #e3e5ff;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(119, 120, 245, 0.16), transparent 16rem),
+        linear-gradient(110deg, #f1f2ff, #fff 58%, #f6f7ff);
+    padding: 18px 22px;
+}
+
+.page-promo-banner::after {
+    position: absolute;
+    top: -34px;
+    right: 27%;
+    width: 130px;
+    height: 130px;
+    border: 1px solid rgba(91, 92, 226, 0.09);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.page-promo-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    animation: page-promo-slide-in 600ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.page-promo-copy > span {
+    color: #5556d8;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+}
+
+.page-promo-copy > strong {
+    color: #172033;
+    font-size: 19px;
+    line-height: 1.3;
+}
+
+.page-promo-copy > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.page-promo-banner > a {
+    z-index: 1;
+    flex: 0 0 auto;
+    border: 1px solid #d9dbff;
+    border-radius: 9px;
+    background: white;
+    color: #4847c8;
+    padding: 10px 13px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 180ms ease;
+}
+
+.page-promo-banner > a:hover {
+    transform: translateY(-1px);
+    border-color: #9c9df5;
+    box-shadow: 0 6px 16px rgba(72, 71, 200, 0.12);
+}
+
+.page-promo-adminProducts,
+.page-promo-adminOrders,
+.page-promo-adminAnalytics {
+    border-color: #dce8f3;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(13, 155, 131, 0.1), transparent 16rem),
+        linear-gradient(110deg, #eff9f7, #fff 58%, #f5fbfa);
+}
+
+.page-promo-adminProducts .page-promo-copy > span,
+.page-promo-adminOrders .page-promo-copy > span,
+.page-promo-adminAnalytics .page-promo-copy > span {
+    color: #0d806e;
+}
+
+.page-promo-adminProducts > a,
+.page-promo-adminOrders > a,
+.page-promo-adminAnalytics > a {
+    border-color: #cce8e2;
+    color: #0d806e;
+}
+
+@media (max-width: 650px) {
+    .page-promo-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        margin: 12px 15px;
+        padding: 16px;
+    }
+
+    .page-promo-copy > strong {
+        font-size: 17px;
+    }
+
+    .page-promo-banner > a {
+        align-self: flex-start;
+    }
+}
+
+@keyframes page-promo-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(26px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-promo-copy {
+        animation: none;
+    }
+}

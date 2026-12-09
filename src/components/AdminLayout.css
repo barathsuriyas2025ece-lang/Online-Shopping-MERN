@@ -1,0 +1,78 @@
+.admin-shell {
+    min-height: 100vh;
+    background: #f5f7fb;
+}
+
+.admin-workspace {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    padding: 34px 26px 72px;
+}
+
+.admin-workspace-heading {
+    display: grid;
+    gap: 6px;
+}
+
+.admin-workspace-heading > p,
+.admin-workspace-heading > h1,
+.admin-workspace-heading > span {
+    margin: 0;
+}
+
+.admin-workspace-heading > p {
+    color: #5b5ce2;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.admin-workspace-heading > h1 {
+    color: #172033;
+    font-size: clamp(30px, 4vw, 38px);
+}
+
+.admin-workspace-heading > span {
+    color: #64748b;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 26px 0;
+    border-bottom: 1px solid #dfe4ed;
+}
+
+.admin-tabs a {
+    margin-bottom: -1px;
+    border-bottom: 3px solid transparent;
+    padding: 12px 16px;
+    color: #64748b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-tabs a:hover,
+.admin-tabs a.active {
+    border-bottom-color: #5b5ce2;
+    color: #4847c8;
+}
+
+@media (max-width: 640px) {
+    .admin-workspace {
+        padding: 26px 16px 48px;
+    }
+
+    .admin-tabs {
+        gap: 0;
+        margin: 20px -4px;
+    }
+
+    .admin-tabs a {
+        flex: 1;
+        padding: 12px 8px;
+        text-align: center;
+        font-size: 14px;
+    }
+}

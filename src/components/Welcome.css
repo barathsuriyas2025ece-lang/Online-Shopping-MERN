@@ -9,7 +9,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 6%;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
     border-bottom: 1px solid #e2e8f0;
     position: sticky;
     top: 0;
@@ -36,7 +37,7 @@
     display: grid;
     place-items: center;
     border-radius: 10px;
-    background: #2563eb;
+    background: #5b5ce2;
     color: white;
 }
 
@@ -84,11 +85,27 @@
     align-items: center;
     gap: 40px;
     padding: 70px 8%;
-    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 65%, #eef2ff 100%);
+    background:
+      radial-gradient(circle at 80% 35%, rgba(91,92,226,0.12), transparent 20rem),
+      linear-gradient(135deg, #f7f8ff 0%, #ffffff 58%, #f3f4ff 100%);
 }
 
 .welcome .hero-content {
     max-width: 620px;
+}
+
+.welcome .hero-eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    margin: 0 0 18px;
+    padding: 8px 12px;
+    border: 1px solid #dfe2ff;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.78);
+    color: #5556d8 !important;
+    font-size: 13px !important;
+    font-weight: 800;
+    letter-spacing: 0.2px;
 }
 
 .welcome .hero-content h1 {
@@ -102,7 +119,7 @@
 
 .welcome .hero-content h2 {
     margin-bottom: 18px;
-    color: #2563eb;
+    color: #5b5ce2;
     font-size: 24px;
 }
 
@@ -116,18 +133,18 @@
 
 .welcome .shop-btn {
     border: none;
-    border-radius: 9px;
-    background: #2563eb;
+    border-radius: 12px;
+    background: #5b5ce2;
     color: white;
     padding: 14px 24px;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+    box-shadow: 0 14px 30px rgba(91,92,226,0.22);
 }
 
 .welcome .shop-btn:hover {
-    background: #1d4ed8;
+    background: #4847c8;
     transform: translateY(-2px);
 }
 
@@ -137,10 +154,13 @@
     display: grid;
     place-items: center;
     justify-self: center;
-    border: 1px solid #dbeafe;
+    border: 1px solid #e1e3ff;
     border-radius: 50%;
     background: white;
-    box-shadow: 0 30px 70px rgba(37, 99, 235, 0.13);
+    box-shadow: 0 30px 70px rgba(91,92,226,0.16);
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(238,240,255,0.9)),
+      white;
     font-size: 120px;
 }
 
@@ -169,11 +189,12 @@
 .welcome .category {
     min-height: 180px;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
+    border-radius: 18px;
     background: white;
     font-size: 46px;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: 220ms ease;
+    box-shadow: 0 8px 24px rgba(31,38,64,0.045);
 }
 
 .welcome .category h3 {
@@ -189,7 +210,7 @@
 }
 
 .welcome .products {
-    background: #eff6ff;
+    background: linear-gradient(180deg, #f3f4ff, #fbfbff);
 }
 
 .welcome .product-container {
@@ -220,8 +241,8 @@
 }
 
 .welcome .footer {
-    padding: 30px;
-    background: #0f172a;
+    padding: 38px 30px;
+    background: #17182f;
     color: white;
     text-align: center;
 }
