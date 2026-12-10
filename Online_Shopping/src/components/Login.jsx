@@ -2,26 +2,42 @@
 import { useState } from 'react';
 import './Login.css';
 import { useNavigate } from 'react-router-dom';
+import { apiRequest } from '../api';
+import { useAuth } from '../auth/authContext';
 
 const Login = () => {
-
     const [password, setPassword] = useState("");
     const [email, setEmail] = useState("");
-
+    const [error, setError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const navigate = useNavigate();
+    const { login } = useAuth();
 
-    const check = () => {
+    const register = async (event) => {
+        event.preventDefault();
+        setError('');
+        setIsSubmitting(true);
 
-        if (email !== "" && password.length >= 8) {
-
-            alert("Login Successfully");
+        const formData = new FormData(event.currentTarget);
+        try {
+            const result = await apiRequest('/auth/register', {
+                method: 'POST',
+                body: {
+                    name: formData.get('name'),
+                    age: Number(formData.get('age')),
+                    address: formData.get('address'),
+                    mobile: formData.get('mobile'),
+                    email,
+                    password
+                }
+            });
+            login(result);
             navigate('/welcome');
-
+        } catch (requestError) {
+            setError(requestError.message);
+        } finally {
+            setIsSubmitting(false);
         }
-        else {
-            alert("Please enter a valid email and password is minimum 8 characters");
-        }
-
     };
 
     return (
@@ -34,16 +50,19 @@ const Login = () => {
                     <p>Create account</p>
                     <h1>Join Shopora today</h1>
                 </div>
-                <form className="auth-form" onSubmit={(event) => { event.preventDefault(); check(); }}>
+                <form className="auth-form" onSubmit={register}>
                     <div className="auth-grid">
-                        <label>Name<input type="text" placeholder="Full name" /></label>
-                        <label>Age<input type="number" placeholder="Age" /></label>
-                        <label>Address<input type="text" placeholder="Address" /></label>
-                        <label>Mobile<input type="tel" placeholder="Phone number" /></label>
-                        <label>Email address<input type="email" value={email} placeholder="you@example.com" onChange={(e) => setEmail(e.target.value)} /></label>
-                        <label>Password<input type="password" value={password} placeholder="Minimum 8 characters" onChange={(e) => setPassword(e.target.value)} /></label>
+                        <label>Name<input name="name" type="text" required placeholder="Full name" /></label>
+                        <label>Age<input name="age" type="number" min="1" max="120" required placeholder="Age" /></label>
+                        <label>Address<input name="address" type="text" required placeholder="Address" /></label>
+                        <label>Mobile<input name="mobile" type="tel" required pattern="[+()0-9 -]{7,20}" placeholder="Phone number" /></label>
+                        <label>Email address<input name="email" type="email" required value={email} placeholder="you@example.com" onChange={(e) => setEmail(e.target.value)} /></label>
+                        <label>Password<input name="password" type="password" required minLength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}" title="Use at least 8 characters with uppercase, lowercase, and a number" value={password} placeholder="Strong password" onChange={(e) => setPassword(e.target.value)} /></label>
                     </div>
-                    <button className='but' type="submit">Create account</button>
+                    {error && <p className="auth-error" role="alert">{error}</p>}
+                    <button className="but" type="submit" disabled={isSubmitting}>
+                        {isSubmitting ? 'Creating account...' : 'Create account'}
+                    </button>
                 </form>
                 <p className="auth-switch">Already have an account? <button type="button" onClick={() => navigate('/')}>Sign in</button></p>
             </section>

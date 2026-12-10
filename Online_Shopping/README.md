@@ -1,4 +1,14 @@
-# React + Vite
+# Online Shopping
+
+## Connect to the backend
+
+1. Configure and run the backend using [Backend/README.md](../Backend/README.md). It can use local MongoDB or a MongoDB Atlas connection string in `Backend/.env`.
+2. Copy `.env.examples` to `.env.local` in this folder. Set `VITE_API_URL` to the backend API URL if it is not `http://localhost:3001/api`.
+3. Install frontend dependencies with `npm install`, then start Vite with `npm run dev`.
+
+The shop catalogue loads from the backend API, and checkout saves orders to MongoDB. Registration and sign-in use the backend's MongoDB user collection and JWT authentication endpoints; the frontend stores the returned token and sends it as a bearer token with API requests.
+
+## Original Vite template notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

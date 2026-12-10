@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
+import { formatPrice } from '../utils/pricing';
 import './Cart.css';
 
 const Cart = ({ cartItems, setCartItems }) => {
@@ -12,7 +13,12 @@ const Cart = ({ cartItems, setCartItems }) => {
         setCartItems((currentItems) =>
             currentItems
                 .map((item) => item.id === productId
-                    ? { ...item, quantity: item.quantity + change }
+                    ? {
+                        ...item,
+                        quantity: change > 0
+                            ? Math.min(item.quantity + change, item.stock ?? Number.MAX_SAFE_INTEGER)
+                            : item.quantity + change
+                    }
                     : item)
                 .filter((item) => item.quantity > 0)
         );
@@ -55,7 +61,10 @@ const Cart = ({ cartItems, setCartItems }) => {
                                     <div className="cart-item-details">
                                         <span>{item.category}</span>
                                         <h2>{item.name}</h2>
-                                        <strong>₹{item.price}</strong>
+                                        <strong>
+                                            {item.originalPrice > item.price && <del>{formatPrice(item.originalPrice)} </del>}
+                                            {formatPrice(item.price)}
+                                        </strong>
                                         <button type="button" className="remove-item" onClick={() => removeItem(item.id)}>
                                             Remove
                                         </button>
@@ -73,7 +82,7 @@ const Cart = ({ cartItems, setCartItems }) => {
                             <h2>Order Summary</h2>
                             <div className="summary-row">
                                 <span>Items ({itemCount})</span>
-                                <strong>₹{subtotal}</strong>
+                                <strong>{formatPrice(subtotal)}</strong>
                             </div>
                             <div className="summary-row">
                                 <span>Delivery</span>
@@ -81,7 +90,7 @@ const Cart = ({ cartItems, setCartItems }) => {
                             </div>
                             <div className="summary-total">
                                 <span>Total</span>
-                                <strong>₹{subtotal + (subtotal >= 999 ? 0 : 99)}</strong>
+                                <strong>{formatPrice(subtotal + (subtotal >= 999 ? 0 : 99))}</strong>
                             </div>
                             <button type="button" className="checkout-button" onClick={() => navigate('/checkout')}>
                                 Proceed to Checkout

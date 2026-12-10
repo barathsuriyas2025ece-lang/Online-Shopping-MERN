@@ -1,21 +1,30 @@
 .product-card {
+    display: flex;
+    flex-direction: column;
     background: white;
     padding: 16px;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    border: 1px solid #e7eaf1;
+    overflow: hidden;
     transition: 0.25s ease;
 }
 
 .product-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(15,23,42,0.10);
+    box-shadow: 0 18px 38px rgba(31,38,64,0.11);
+}
+
+.product-card-content {
+    flex: 1;
+    color: inherit;
+    text-decoration: none;
 }
 
 .product-card img {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    border-radius: 9px;
+    border-radius: 12px;
     background: #f1f5f9;
 }
 
@@ -27,8 +36,31 @@
 
 .product-card h2 {
     margin: 8px 0 14px;
-    color: #2563eb;
+    color: #5b5ce2;
     font-size: 20px;
+}
+
+.product-card-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+}
+
+.product-card-original-price {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+
+.product-card-discount {
+    border-radius: 999px;
+    background: #eef0ff;
+    color: #4847c8;
+    padding: 4px 7px;
+    font-size: 11px;
+    font-weight: 800;
 }
 
 .rating {
@@ -36,17 +68,47 @@
     font-size: 14px;
 }
 
+.product-card-description {
+    display: -webkit-box;
+    min-height: 3.6em;
+    overflow: hidden;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.product-stock {
+    display: inline-flex;
+    margin: 0 0 12px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #f2f4f8;
+    color: #68758a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
 .add-cart {
     width: 100%;
-    background: #2563eb;
+    background: #5b5ce2;
     color: white;
     border: none;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-weight: 700;
 }
 
 .add-cart:hover {
-    background: #1d4ed8;
+    background: #4847c8;
+    box-shadow: 0 10px 22px rgba(91,92,226,0.18);
 }
+
+.add-cart:disabled {
+    cursor: not-allowed;
+    background: #cbd3e1;
+    box-shadow: none;
+}
+

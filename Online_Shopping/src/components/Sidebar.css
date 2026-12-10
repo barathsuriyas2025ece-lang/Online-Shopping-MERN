@@ -1,7 +1,7 @@
 .shop-sidebar {
     width: 230px;
     min-height: calc(100vh - 76px);
-    background: #0f172a;
+    background: #17182f;
     padding: 25px 18px;
     display: flex;
     flex-direction: column;
@@ -33,7 +33,7 @@
 
 .shop-sidebar button:hover,
 .shop-sidebar button.active {
-    background: #2563eb;
+    background: linear-gradient(135deg, #6869ec, #5556d8);
     color: white;
 }
 

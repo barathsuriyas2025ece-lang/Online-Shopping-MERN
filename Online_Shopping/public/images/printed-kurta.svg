@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" fill="none">
+  <defs>
+    <linearGradient id="background" x1="74" y1="42" x2="572" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2F4FF"/>
+      <stop offset="1" stop-color="#D9E1F7"/>
+    </linearGradient>
+    <linearGradient id="fabric" x1="186" y1="157" x2="462" y2="512" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#496B9A"/>
+      <stop offset="1" stop-color="#263F69"/>
+    </linearGradient>
+    <filter id="shadow" x="122" y="122" width="398" height="438" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="640" rx="36" fill="url(#background)"/>
+  <circle cx="320" cy="320" r="226" fill="#FFFFFF" fill-opacity=".42"/>
+  <path d="M203 190 259 157h122l56 33 65 93-57 37-31-40v224H226V280l-31 40-57-37 65-93Z" fill="#182B4C" fill-opacity=".22" filter="url(#shadow)"/>
+  <path d="m205 185 54-34h122l54 34 68 96-58 38-34-44v230H229V275l-34 44-58-38 68-96Z" fill="url(#fabric)"/>
+  <path d="M259 151c12 29 28 45 56 45s44-16 56-45" stroke="#E8D3A5" stroke-width="8"/>
+  <path d="m315 196-12 57 16 22 17-22-12-57" fill="#E8D3A5"/>
+  <path d="M286 218v124M354 218v124" stroke="#E8D3A5" stroke-opacity=".8" stroke-width="4"/>
+  <path d="M245 326h150" stroke="#E8D3A5" stroke-opacity=".42" stroke-width="3"/>
+  <path d="M266 376h108M266 403h108" stroke="#E8D3A5" stroke-opacity=".5" stroke-width="3"/>
+  <g fill="#F2D59B">
+    <path d="m225 220 6 11 12 2-9 8 2 12-11-6-10 6 2-12-9-8 12-2 5-11Z"/>
+    <path d="m405 239 5 10 11 2-8 8 2 10-10-5-9 5 2-10-8-8 11-2 4-10Z"/>
+    <path d="m247 463 5 10 11 2-8 8 2 10-10-5-9 5 2-10-8-8 11-2 4-10Z"/>
+    <path d="m381 449 5 10 11 2-8 8 2 10-10-5-9 5 2-10-8-8 11-2 4-10Z"/>
+    <circle cx="284" cy="276" r="4"/>
+    <circle cx="365" cy="302" r="4"/>
+    <circle cx="337" cy="435" r="4"/>
+  </g>
+  <path d="M229 518h232" stroke="#E8D3A5" stroke-width="5" stroke-linecap="round"/>
+</svg>
