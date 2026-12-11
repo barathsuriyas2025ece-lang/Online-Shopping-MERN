@@ -8,18 +8,15 @@ const userSchema = new mongoose.Schema({
     },
     age: {
         type: Number,
-        required: true,
         min: 1,
         max: 120
     },
     address: {
         type: String,
-        required: true,
         trim: true
     },
     mobile: {
         type: String,
-        required: true,
         trim: true
     },
     email: {
@@ -32,7 +29,12 @@ const userSchema = new mongoose.Schema({
     },
     passwordHash: {
         type: String,
-        required: true,
+        select: false
+    },
+    googleId: {
+        type: String,
+        unique: true,
+        sparse: true,
         select: false
     },
     role: {

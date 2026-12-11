@@ -4,8 +4,9 @@ import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext.jsx'
 import ErrorBoundary from './components/ErrorBoundary'
+import { GoogleOAuthProvider } from '@react-oauth/google'
 
-createRoot(document.getElementById('root')).render(
+const app = (
   <BrowserRouter>
     <ErrorBoundary>
       <AuthProvider>
@@ -13,4 +14,11 @@ createRoot(document.getElementById('root')).render(
       </AuthProvider>
     </ErrorBoundary>
   </BrowserRouter>
+)
+
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
+createRoot(document.getElementById('root')).render(
+  googleClientId
+    ? <GoogleOAuthProvider clientId={googleClientId}>{app}</GoogleOAuthProvider>
+    : app
 )

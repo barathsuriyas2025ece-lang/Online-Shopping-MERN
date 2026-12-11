@@ -2,6 +2,7 @@ const express = require('express');
 const {
     register,
     login,
+    googleLogin,
     me,
     updateMe,
     changePassword,
@@ -14,6 +15,7 @@ const authRouter = express.Router();
 
 authRouter.post('/register', register);
 authRouter.post('/login', login);
+authRouter.post('/google', googleLogin);
 authRouter.get('/admin/users', authenticate, authorizeAdmin, getAdminUsers);
 authRouter.post('/admin/users', authenticate, authorizeAdmin, createAdminUser);
 authRouter.get('/me', authenticate, me);

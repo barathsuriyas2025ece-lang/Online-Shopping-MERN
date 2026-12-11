@@ -3,6 +3,9 @@ import './Signin.css'
 import { useNavigate } from 'react-router-dom'
 import { apiRequest } from '../api'
 import { useAuth } from '../auth/authContext'
+import { GoogleLogin } from '@react-oauth/google'
+
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
 
 const Signin = () => {
     const [email, setEmail] = useState('')
@@ -21,6 +24,28 @@ const Signin = () => {
             const result = await apiRequest('/auth/login', {
                 method: 'POST',
                 body: { email, password: pass }
+            })
+            login(result)
+            navigate('/welcome')
+        } catch (requestError) {
+            setError(requestError.message)
+        } finally {
+            setIsSubmitting(false)
+        }
+    }
+
+    const signInWithGoogle = async (credentialResponse) => {
+        if (!credentialResponse.credential) {
+            setError('Google did not return a sign-in credential. Please try again.')
+            return
+        }
+
+        setError('')
+        setIsSubmitting(true)
+        try {
+            const result = await apiRequest('/auth/google', {
+                method: 'POST',
+                body: { credential: credentialResponse.credential }
             })
             login(result)
             navigate('/welcome')
@@ -54,6 +79,22 @@ const Signin = () => {
                     {isSubmitting ? 'Signing in...' : 'Sign in'}
                 </button>
             </form>
+            <div className="auth-divider"><span>OR</span></div>
+            {googleClientId ? (
+                <div className="google-signin">
+                    <GoogleLogin
+                        onSuccess={signInWithGoogle}
+                        onError={() => setError('Google sign-in failed. Please try again.')}
+                        text="continue_with"
+                        theme="outline"
+                        shape="rectangular"
+                        size="large"
+                        width={354}
+                    />
+                </div>
+            ) : (
+                <p className="auth-google-config" role="status">Google sign-in is not configured yet.</p>
+            )}
             <p className="auth-switch">New here? <button type="button" onClick={() => navigate('/login')}>Create an account</button></p>
         </section>
     </main>

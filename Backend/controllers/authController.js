@@ -1,6 +1,28 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { OAuth2Client } = require('google-auth-library');
 const User = require('../modules/user');
+
+const googleAuthClient = new OAuth2Client();
+const invalidGoogleTokenPrefixes = [
+    'Wrong number of segments in token:',
+    "Can't parse token envelope:",
+    "Can't parse token payload:",
+    'No pem found for envelope:',
+    'Invalid token signature:',
+    'No issue time in token:',
+    'No expiration time in token:',
+    'iat field using invalid format',
+    'exp field using invalid format',
+    'Expiration time too far in future:',
+    'Token used too early,',
+    'Token used too late,',
+    'Invalid issuer, expected one of',
+    'Wrong recipient, payload audience != requiredAudience'
+];
+
+const isInvalidGoogleTokenError = (error) => error instanceof Error &&
+    invalidGoogleTokenPrefixes.some((prefix) => error.message.startsWith(prefix));
 
 const createToken = (user) => jwt.sign(
     { sub: user.id, email: user.email },
@@ -113,8 +135,75 @@ exports.login = async (req, res) => {
     }
 
     const user = await User.findOne({ email: email.trim().toLowerCase() }).select('+passwordHash');
-    if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    if (!user || !user.passwordHash || !(await bcrypt.compare(password, user.passwordHash))) {
         return res.status(401).json({ message: 'Invalid email or password' });
+    }
+
+    res.status(200).json({
+        token: createToken(user),
+        user: getUserDetails(user)
+    });
+};
+
+exports.googleLogin = async (req, res) => {
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const { credential } = req.body || {};
+    if (!clientId) {
+        return res.status(503).json({ message: 'Google sign-in is not configured' });
+    }
+    if (typeof credential !== 'string' || !credential.trim()) {
+        return res.status(400).json({ message: 'A Google credential is required' });
+    }
+
+    let payload;
+    try {
+        const ticket = await googleAuthClient.verifyIdToken({
+            idToken: credential,
+            audience: clientId
+        });
+        payload = ticket.getPayload();
+    } catch (error) {
+        if (isInvalidGoogleTokenError(error)) {
+            return res.status(401).json({ message: 'Google sign-in credential is invalid or expired' });
+        }
+        throw error;
+    }
+
+    if (
+        !payload ||
+        typeof payload.sub !== 'string' ||
+        typeof payload.email !== 'string' ||
+        payload.email_verified !== true
+    ) {
+        return res.status(401).json({ message: 'A verified Google account is required' });
+    }
+
+    const email = payload.email.trim().toLowerCase();
+    let user = await User.findOne({ googleId: payload.sub }).select('+googleId');
+    if (!user) {
+        user = await User.findOne({ email }).select('+googleId');
+        if (user) {
+            if (user.googleId && user.googleId !== payload.sub) {
+                return res.status(409).json({ message: 'This email is already linked to another Google account' });
+            }
+            user.googleId = payload.sub;
+            await user.save();
+        } else {
+            try {
+                user = await User.create({
+                    name: typeof payload.name === 'string' && payload.name.trim()
+                        ? payload.name.trim()
+                        : email.split('@')[0],
+                    email,
+                    googleId: payload.sub
+                });
+            } catch (error) {
+                if (error.code === 11000) {
+                    return res.status(409).json({ message: 'An account with this email already exists' });
+                }
+                throw error;
+            }
+        }
     }
 
     res.status(200).json({
@@ -157,6 +246,9 @@ exports.changePassword = async (req, res) => {
     }
 
     const user = await User.findById(req.user._id).select('+passwordHash');
+    if (!user.passwordHash) {
+        return res.status(409).json({ message: 'This account uses Google sign-in and has no password to change' });
+    }
     if (!(await bcrypt.compare(currentPassword, user.passwordHash))) {
         return res.status(401).json({ message: 'The current password is incorrect' });
     }

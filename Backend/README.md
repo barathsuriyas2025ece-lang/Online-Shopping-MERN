@@ -14,6 +14,8 @@ To use MongoDB Atlas instead, set `MONGO_URL` in `.env` to your Atlas connection
 
 Set `FRONTEND_URL` to the frontend origin if it differs from the local default, `http://localhost:5173`. The `online_shopping` database and sample catalogue are created on the first successful backend start.
 
+For Google sign-in, set `GOOGLE_CLIENT_ID` to the web OAuth client ID used by the frontend. The backend verifies Google's ID token before creating or linking a customer account. Set this same ID in the frontend as `VITE_GOOGLE_CLIENT_ID`.
+
 ## Run locally
 
 ```powershell
