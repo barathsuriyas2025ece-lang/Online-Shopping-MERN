@@ -8,6 +8,10 @@
 
 The shop catalogue loads from the backend API, and checkout saves orders to MongoDB. Registration and sign-in use the backend's MongoDB user collection and JWT authentication endpoints; the frontend stores the returned token and sends it as a bearer token with API requests.
 
+## Production deployment
+
+The production frontend defaults to `https://online-shopping-mern-2.onrender.com/api` when `VITE_API_URL` is not set. If Vercel has a `VITE_API_URL` environment variable, set it to that same API URL and redeploy because Vite embeds this value during the build. The backend allows `https://online-shopping-mern-beta.vercel.app` by default; set `FRONTEND_URL` on Render to comma-separated frontend origins if you use additional domains. Accounts created against a local or different MongoDB database are not available in the production database, so register an account through the deployed storefront.
+
 ## Original Vite template notes
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

@@ -12,6 +12,16 @@ test('returns 404 JSON for unknown API routes', async () => {
     assert.equal(response.body.message, 'API route not found');
 });
 
+test('allows the production storefront origin through CORS', async () => {
+    const response = await request(app)
+        .options('/api/auth/login')
+        .set('Origin', 'https://online-shopping-mern-beta.vercel.app')
+        .set('Access-Control-Request-Method', 'POST');
+
+    assert.equal(response.status, 204);
+    assert.equal(response.headers['access-control-allow-origin'], 'https://online-shopping-mern-beta.vercel.app');
+});
+
 test('requires authentication for product writes', async () => {
     const response = await request(app)
         .post('/api/products')

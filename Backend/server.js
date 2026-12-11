@@ -19,7 +19,8 @@ app.disable('x-powered-by');
 app.use(helmet());
 const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173')
     .split(',')
-    .map((origin) => origin.trim());
+    .map((origin) => origin.trim())
+    .concat('https://online-shopping-mern-beta.vercel.app');
 app.use(cors({
     origin(origin, callback) {
         if (!origin || allowedOrigins.includes(origin)) return callback(null, true);

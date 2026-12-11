@@ -1,4 +1,8 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+const API_URL = import.meta.env.VITE_API_URL || (
+    import.meta.env.DEV
+        ? 'http://localhost:3001/api'
+        : 'https://online-shopping-mern-2.onrender.com/api'
+);
 
 export const apiRequest = async (path, options = {}) => {
     const token = localStorage.getItem('auth-token');
